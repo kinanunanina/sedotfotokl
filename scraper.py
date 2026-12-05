@@ -17,7 +17,8 @@ WIB = timezone(timedelta(hours=7))
 NOW_WIB = datetime.now(WIB)
 TODAY_STR = NOW_WIB.strftime("%Y-%m-%d")
 YESTERDAY_STR = (NOW_WIB - timedelta(days=1)).strftime("%Y-%m-%d")
-CUTOFF_WIB = NOW_WIB - timedelta(days=14)
+SEBULAN_LALU_STR = (NOW_WIB - timedelta(days=30)).strftime("%Y-%m-%d")
+CUTOFF_WIB = NOW_WIB - timedelta(days=30)
 
 HEADERS = {
     "User-Agent": (
@@ -95,7 +96,6 @@ def parse_tanggal_wib(date_str):
 
 
 def bukan_beranda_saja(url):
-    """Pastikan URL mengarah ke halaman/berkas spesifik, bukan sekadar root homepage."""
     parsed = urlparse(url)
     path = (parsed.path or "").strip("/")
     return bool(path)
@@ -143,7 +143,6 @@ def buat_url_proxy_2(url):
 
 
 def resolve_url_asli(url, session):
-    """Membuka URL Google News RSS ke URL artikel asli bila memungkinkan."""
     if not url:
         return url
     parsed = urlparse(url)
@@ -324,6 +323,7 @@ def proses_instansi(kl, session):
             continue
 
         tgl_str = dt_wib.strftime("%Y-%m-%d")
+        sebulan_terakhir = dt_wib >= (NOW_WIB - timedelta(days=30))
         skor = hitung_skor(judul, raw["ringkasan"])
 
         hasil_foto.append({
@@ -339,6 +339,7 @@ def proses_instansi(kl, session):
             "timestamp": int(dt_wib.timestamp()),
             "hari_ini": tgl_str == TODAY_STR,
             "kemarin": tgl_str == YESTERDAY_STR,
+            "sebulan_terakhir": sebulan_terakhir,
             **skor,
         })
 
@@ -375,6 +376,7 @@ def main():
         "terakhir_diperbarui": NOW_WIB.strftime("%d %b %Y, %H:%M WIB"),
         "tanggal_hari_ini": TODAY_STR,
         "tanggal_kemarin": YESTERDAY_STR,
+        "batas_sebulan_terakhir": SEBULAN_LALU_STR,
         "total_instansi": len(hasil_semua),
         "total_foto": sum(x["jumlah_foto"] for x in hasil_semua),
         "instansi": hasil_semua,
