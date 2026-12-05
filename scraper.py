@@ -8,6 +8,11 @@ from urllib.parse import quote, quote_plus, urljoin, urlparse
 import xml.etree.ElementTree as ET
 import requests
 
+try:
+    from googlenewsdecoder import gnewsdecoder
+except ImportError:
+    gnewsdecoder = None
+
 WIB = timezone(timedelta(hours=7))
 NOW_WIB = datetime.now(WIB)
 TODAY_STR = NOW_WIB.strftime("%Y-%m-%d")
@@ -55,7 +60,8 @@ KATA_LN = {
 }
 
 ABAIKAN_GAMBAR = [
-    "favicon", "sprite", "pixel", "spacer", "1x1", "blank.gif"
+    "favicon", "sprite", "pixel", "spacer", "1x1", "blank.gif",
+    "logo", "icon", "avatar", "banner-iklan"
 ]
 
 
@@ -88,6 +94,13 @@ def parse_tanggal_wib(date_str):
     return None
 
 
+def bukan_beranda_saja(url):
+    """Pastikan URL mengarah ke halaman/berkas spesifik, bukan sekadar root homepage."""
+    parsed = urlparse(url)
+    path = (parsed.path or "").strip("/")
+    return bool(path)
+
+
 def gambar_valid_url(url):
     if not url:
         return False
@@ -95,6 +108,8 @@ def gambar_valid_url(url):
     if url.startswith("//"):
         url = "https:" + url
     if not url.startswith(("http://", "https://")):
+        return False
+    if not bukan_beranda_saja(url):
         return False
     low = url.lower()
     if any(b in low for b in ABAIKAN_GAMBAR):
@@ -127,14 +142,37 @@ def buat_url_proxy_2(url):
     return f"https://wsrv.nl/?url={quote(tanpa_proto, safe='')}&w=800&fit=inside&we"
 
 
+def resolve_url_asli(url, session):
+    """Membuka URL Google News RSS ke URL artikel asli bila memungkinkan."""
+    if not url:
+        return url
+    parsed = urlparse(url)
+    if "news.google.com" in parsed.netloc:
+        if gnewsdecoder is not None:
+            try:
+                decoded = gnewsdecoder(url, interval=0.5)
+                if isinstance(decoded, dict) and decoded.get("status") and decoded.get("decoded_url"):
+                    return decoded["decoded_url"]
+            except Exception:
+                pass
+        try:
+            resp = session.get(url, headers=HEADERS, timeout=10, allow_redirects=True)
+            if resp.url and "news.google.com" not in urlparse(resp.url).netloc:
+                return resp.url
+        except Exception:
+            pass
+    return url
+
+
 def ekstrak_foto_dari_halaman(url, session):
+    resolved_url = resolve_url_asli(url, session)
     try:
-        resp = session.get(url, headers=HEADERS, timeout=12, allow_redirects=True)
-        final_url = resp.url
-        if resp.status_code != 200:
+        resp = session.get(resolved_url, headers=HEADERS, timeout=12, allow_redirects=True)
+        final_url = resp.url or resolved_url
+        if resp.status_code != 200 or "news.google.com" in urlparse(final_url).netloc:
             return None, final_url
 
-        html = resp.text[:300000]
+        html = resp.text[:350000]
 
         pola_meta = [
             r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)["\']',
@@ -149,15 +187,19 @@ def ekstrak_foto_dari_halaman(url, session):
                 if gambar_valid_url(kandidat):
                     return kandidat, final_url
 
-        imgs = re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', html, re.IGNORECASE)
+        imgs = re.findall(
+            r'<img[^>]+(?:data-src|data-lazy-src|src)=["\']([^"\']+)["\']',
+            html,
+            re.IGNORECASE,
+        )
         for src in imgs:
             kandidat = normalisasi_url_gambar(src, final_url)
-            if gambar_valid_url(kandidat) and "logo" not in kandidat.lower():
+            if gambar_valid_url(kandidat):
                 return kandidat, final_url
 
         return None, final_url
     except Exception:
-        return None, url
+        return None, resolved_url
 
 
 def hitung_skor(judul, ringkasan):
@@ -249,7 +291,7 @@ def proses_instansi(kl, session):
 
     if len(kandidat_items) < 6:
         if domain:
-            q = f'site:{domain}'
+            q = f"site:{domain}"
         else:
             q = f'"{kata_kunci}"'
         gnews_url = f"https://news.google.com/rss/search?q={quote_plus(q)}&hl=id&gl=ID&ceid=ID:id"
@@ -270,16 +312,17 @@ def proses_instansi(kl, session):
         if not dt_wib:
             dt_wib = NOW_WIB
 
-        foto_url = raw["foto_rss"]
-        final_link = link
+        sudah_ada.add(judul.lower())
+
+        foto_url = raw["foto_rss"] if gambar_valid_url(raw["foto_rss"]) else None
+        final_link = resolve_url_asli(link, session)
 
         if not foto_url:
-            foto_url, final_link = ekstrak_foto_dari_halaman(link, session)
+            foto_url, final_link = ekstrak_foto_dari_halaman(final_link, session)
 
         if not foto_url or not gambar_valid_url(foto_url):
             continue
 
-        sudah_ada.add(judul.lower())
         tgl_str = dt_wib.strftime("%Y-%m-%d")
         skor = hitung_skor(judul, raw["ringkasan"])
 
