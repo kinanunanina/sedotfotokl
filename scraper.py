@@ -11,7 +11,7 @@ import requests
 WIB = timezone(timedelta(hours=7))
 NOW_WIB = datetime.now(WIB)
 TODAY_STR = NOW_WIB.strftime("%Y-%m-%d")
-CUTOFF_WIB = NOW_WIB - timedelta(days=7)
+CUTOFF_WIB = NOW_WIB - timedelta(days=14)
 
 HEADERS = {
     "User-Agent": (
@@ -19,10 +19,10 @@ HEADERS = {
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/126.0.0.0 Safari/537.36"
     ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
     "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
-# Kata kunci penentu prioritas TERPENTING (kebijakan, regulasi, ekonomi, hukum, bencana)
 KATA_PENTING = {
     "kebijakan": 3, "regulasi": 3, "perpres": 4, "pp ": 3, "permen": 3,
     "undang-undang": 4, "ruu": 3, "apbn": 4, "pajak": 3, "subsidi": 3,
@@ -40,7 +40,6 @@ KATA_SEREMONIAL = [
     "sosialisasi", "penghargaan", "lomba", "senam", "jalan sehat"
 ]
 
-# Fokus LUAR NEGERI: Asia Tenggara / ASEAN, Singapura, China, AS, Asia
 KATA_LN = {
     "asean": 4, "asia tenggara": 4, "southeast asia": 4,
     "singapura": 4, "singapore": 4,
@@ -55,9 +54,7 @@ KATA_LN = {
 }
 
 ABAIKAN_GAMBAR = [
-    "logo", "icon", "favicon", "avatar", "banner-default", "placeholder",
-    "no-image", "default", "sprite", "pixel", "spacer", "google_news",
-    "lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc"
+    "favicon", "sprite", "pixel", "spacer", "1x1", "blank.gif"
 ]
 
 
@@ -91,46 +88,54 @@ def parse_tanggal_wib(date_str):
 
 
 def gambar_valid_url(url):
-    if not url or not url.startswith("http"):
+    if not url:
+        return False
+    url = url.strip()
+    if url.startswith("//"):
+        url = "https:" + url
+    if not url.startswith(("http://", "https://")):
         return False
     low = url.lower()
     if any(b in low for b in ABAIKAN_GAMBAR):
         return False
-    if low.endswith((".svg", ".gif", ".ico")):
+    if low.endswith((".svg", ".ico")):
         return False
     return True
 
 
+def normalisasi_url_gambar(url, base_url):
+    url = url.strip()
+    if url.startswith("//"):
+        url = "https:" + url
+    return urljoin(base_url, url)
+
+
 def ekstrak_foto_dari_halaman(url, session):
-    """Membuka halaman rilis/berita dan mengambil foto resmi utama (og:image / img artikel)."""
     try:
-        resp = session.get(url, headers=HEADERS, timeout=10, allow_redirects=True)
+        resp = session.get(url, headers=HEADERS, timeout=12, allow_redirects=True)
         final_url = resp.url
         if resp.status_code != 200:
             return None, final_url
 
-        html = resp.text[:250000]
+        html = resp.text[:300000]
 
-        # 1. Prioritas: og:image atau twitter:image
         pola_meta = [
-            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
-            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image["\']',
+            r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image(?::secure_url)?["\']',
+            r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image(?::src)?["\']',
         ]
         for pola in pola_meta:
             m = re.search(pola, html, re.IGNORECASE)
             if m:
-                kandidat = urljoin(final_url, m.group(1).strip())
+                kandidat = normalisasi_url_gambar(m.group(1), final_url)
                 if gambar_valid_url(kandidat):
                     return kandidat, final_url
 
-        # 2. Fallback: cari tag <img> berformat foto (.jpg/.jpeg/.png/.webp) di isi halaman
         imgs = re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', html, re.IGNORECASE)
         for src in imgs:
-            kandidat = urljoin(final_url, src.strip())
-            low = kandidat.lower()
-            if any(ext in low for ext in (".jpg", ".jpeg", ".png", ".webp")) and gambar_valid_url(kandidat):
+            kandidat = normalisasi_url_gambar(src, final_url)
+            if gambar_valid_url(kandidat) and "logo" not in kandidat.lower():
                 return kandidat, final_url
 
         return None, final_url
@@ -174,7 +179,7 @@ def hitung_skor(judul, ringkasan):
 def ambil_feed_xml(url, session):
     items = []
     try:
-        r = session.get(url, headers=HEADERS, timeout=12)
+        r = session.get(url, headers=HEADERS, timeout=14)
         if r.status_code != 200:
             return items
         root = ET.fromstring(r.content)
@@ -182,22 +187,22 @@ def ambil_feed_xml(url, session):
             judul = bersihkan_html(item.findtext("title"))
             link = (item.findtext("link") or "").strip()
             pub = item.findtext("pubDate") or ""
-            desc = bersihkan_html(item.findtext("description"))
+            desc_raw = item.findtext("description") or ""
+            desc = bersihkan_html(desc_raw)
 
-            # Cek media/enclosure di RSS jika ada
             foto_rss = None
-            for elem in item:
-                tag_low = elem.tag.lower()
-                if tag_low.endswith(("content", "thumbnail", "enclosure")):
-                    cand = elem.attrib.get("url")
-                    if cand and gambar_valid_url(cand):
-                        foto_rss = cand
-                        break
+            for elem in item.iter():
+                if elem is item:
+                    continue
+                cand = elem.attrib.get("url")
+                if cand and gambar_valid_url(cand):
+                    foto_rss = cand.strip()
+                    break
 
-            if not foto_rss and item.findtext("description"):
-                m_img = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', item.findtext("description"), re.I)
+            if not foto_rss and desc_raw:
+                m_img = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc_raw, re.I)
                 if m_img and gambar_valid_url(m_img.group(1)):
-                    foto_rss = m_img.group(1)
+                    foto_rss = m_img.group(1).strip()
 
             items.append({
                 "judul": judul,
@@ -222,19 +227,18 @@ def proses_instansi(kl, session):
     if rss_url:
         kandidat_items.extend(ambil_feed_xml(rss_url, session))
 
-    # Jalur cadangan / pelengkap via Google News RSS khusus domain .go.id atau instansi
-    if len(kandidat_items) < 5:
+    if len(kandidat_items) < 6:
         if domain:
-            q = f'site:{domain} (foto OR galeri OR rilis OR kegiatan OR presiden OR menteri)'
+            q = f'site:{domain}'
         else:
-            q = f'"{kata_kunci}" (siaran pers OR foto OR resmi)'
-        gnews_url = f"https://news.google.com/rss/search?q={quote_plus(q)}+when:7d&hl=id&gl=ID&ceid=ID:id"
+            q = f'"{kata_kunci}"'
+        gnews_url = f"https://news.google.com/rss/search?q={quote_plus(q)}&hl=id&gl=ID&ceid=ID:id"
         kandidat_items.extend(ambil_feed_xml(gnews_url, session))
 
     hasil_foto = []
     sudah_ada = set()
 
-    for raw in kandidat_items[:18]:
+    for raw in kandidat_items[:20]:
         judul = raw["judul"]
         link = raw["link"]
         if not judul or not link or judul.lower() in sudah_ada:
@@ -249,7 +253,6 @@ def proses_instansi(kl, session):
         foto_url = raw["foto_rss"]
         final_link = link
 
-        # Jika belum ada foto langsung di RSS, sedot dari halaman target
         if not foto_url:
             foto_url, final_link = ekstrak_foto_dari_halaman(link, session)
 
@@ -300,7 +303,7 @@ def main():
         data_kl = proses_instansi(kl, session)
         hasil_semua.append(data_kl)
         print(f"[OK] {data_kl['nama']}: {data_kl['jumlah_foto']} foto")
-        time.sleep(0.3)
+        time.sleep(0.2)
 
     output = {
         "terakhir_diperbarui": NOW_WIB.strftime("%d %b %Y, %H:%M WIB"),
