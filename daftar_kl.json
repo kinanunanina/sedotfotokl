@@ -1,0 +1,58 @@
+[
+  {
+    "nama": "Sekretariat Kabinet",
+    "kategori": "Lembaga & Otoritas",
+    "domain": "setkab.go.id",
+    "rss": "https://setkab.go.id/feed/",
+    "kata_kunci": "Sekretariat Kabinet Setkab Presiden"
+  },
+  {
+    "nama": "Kementerian Luar Negeri",
+    "kategori": "Kementerian",
+    "domain": "kemlu.go.id",
+    "rss": "",
+    "kata_kunci": "Kementerian Luar Negeri Kemlu"
+  },
+  {
+    "nama": "Kementerian Keuangan",
+    "kategori": "Kementerian",
+    "domain": "kemenkeu.go.id",
+    "rss": "",
+    "kata_kunci": "Kementerian Keuangan Kemenkeu"
+  },
+  {
+    "nama": "Kementerian Pertahanan",
+    "kategori": "Kementerian",
+    "domain": "kemhan.go.id",
+    "rss": "",
+    "kata_kunci": "Kementerian Pertahanan Kemhan"
+  },
+  {
+    "nama": "Kementerian Perhubungan",
+    "kategori": "Kementerian",
+    "domain": "dephub.go.id",
+    "rss": "",
+    "kata_kunci": "Kementerian Perhubungan Kemenhub"
+  },
+  {
+    "nama": "Kepolisian Negara RI (Polri)",
+    "kategori": "Lembaga & Otoritas",
+    "domain": "polri.go.id",
+    "rss": "",
+    "kata_kunci": "Polri Mabes Polri"
+  },
+  {
+    "nama": "TNI",
+    "kategori": "Lembaga & Otoritas",
+    "domain": "tni.mil.id",
+    "rss": "",
+    "kata_kunci": "Tentara Nasional Indonesia TNI"
+  },
+  {
+    "nama": "Pemprov DKI Jakarta",
+    "kategori": "Pemerintah Daerah",
+    "domain": "jakarta.go.id",
+    "rss": "",
+    "kata_kunci": "Pemprov DKI Jakarta"
+  }
+]
