@@ -4,7 +4,7 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import quote_plus, urljoin, urlparse
+from urllib.parse import quote, quote_plus, urljoin, urlparse
 import xml.etree.ElementTree as ET
 import requests
 
@@ -108,6 +108,22 @@ def normalisasi_url_gambar(url, base_url):
     if url.startswith("//"):
         url = "https:" + url
     return urljoin(base_url, url)
+
+
+def buat_url_proxy(url):
+    bersih = url.strip()
+    if bersih.startswith("//"):
+        bersih = "https:" + bersih
+    tanpa_proto = re.sub(r"^https?://", "", bersih, flags=re.I)
+    return f"https://images.weserv.nl/?url={quote(tanpa_proto, safe='')}&w=800&fit=inside&we"
+
+
+def buat_url_proxy_2(url):
+    bersih = url.strip()
+    if bersih.startswith("//"):
+        bersih = "https:" + bersih
+    tanpa_proto = re.sub(r"^https?://", "", bersih, flags=re.I)
+    return f"https://wsrv.nl/?url={quote(tanpa_proto, safe='')}&w=800&fit=inside&we"
 
 
 def ekstrak_foto_dari_halaman(url, session):
@@ -270,6 +286,8 @@ def proses_instansi(kl, session):
             "judul": judul,
             "caption": raw["ringkasan"] or judul,
             "url_foto": foto_url,
+            "url_foto_proxy": buat_url_proxy(foto_url),
+            "url_foto_proxy_2": buat_url_proxy_2(foto_url),
             "url_sumber": final_link,
             "domain_sumber": urlparse(final_link).netloc.replace("www.", ""),
             "tanggal": tgl_str,
