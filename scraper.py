@@ -219,7 +219,10 @@ def ambil_feed_xml(url, session):
 def proses_instansi(kl, session):
     nama = kl.get("nama") or kl.get("instansi") or "Instansi"
     kategori = kl.get("kategori", "Kementerian / Lembaga")
+    web_url = (kl.get("web") or kl.get("url") or "").strip()
     domain = (kl.get("domain") or "").strip()
+    if not domain and web_url:
+        domain = urlparse(web_url).netloc.replace("www.", "")
     rss_url = (kl.get("rss") or kl.get("rss_url") or "").strip()
     kata_kunci = (kl.get("kata_kunci") or nama).strip()
 
