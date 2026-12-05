@@ -100,6 +100,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.85rem;
+      gap: 8px;
     }
     .kl-btn:hover { background: rgba(56, 189, 248, 0.1); }
     .kl-btn.active {
@@ -114,6 +115,7 @@
       border-radius: 999px;
       font-size: 0.75rem;
       color: var(--muted);
+      flex-shrink: 0;
     }
     main {
       padding: 18px 22px;
@@ -186,6 +188,17 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+    .img-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
     .pill-row {
       position: absolute;
@@ -266,7 +279,6 @@
       border: 1px dashed var(--border);
       border-radius: 12px;
     }
-    /* Lightbox */
     .modal {
       display: none;
       position: fixed;
@@ -459,8 +471,11 @@
               alt="${item.judul.replace(/"/g, "&quot;")}"
               loading="lazy"
               referrerpolicy="no-referrer"
-              onerror="document.getElementById('card-${idx}').style.display='none'"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
+            <div class="img-fallback">
+              Pratinjau diblokir situs asal — klik Sumber untuk melihat foto resmi.
+            </div>
             <div class="pill-row">
               ${item.hari_ini ? '<span class="pill pill-today">HARI INI</span>' : ''}
               ${item.terpenting ? '<span class="pill pill-top">TERPENTING</span>' : ''}
