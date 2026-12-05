@@ -11,6 +11,7 @@ import requests
 WIB = timezone(timedelta(hours=7))
 NOW_WIB = datetime.now(WIB)
 TODAY_STR = NOW_WIB.strftime("%Y-%m-%d")
+YESTERDAY_STR = (NOW_WIB - timedelta(days=1)).strftime("%Y-%m-%d")
 CUTOFF_WIB = NOW_WIB - timedelta(days=14)
 
 HEADERS = {
@@ -294,6 +295,7 @@ def proses_instansi(kl, session):
             "waktu_wib": dt_wib.strftime("%d %b %Y, %H:%M WIB"),
             "timestamp": int(dt_wib.timestamp()),
             "hari_ini": tgl_str == TODAY_STR,
+            "kemarin": tgl_str == YESTERDAY_STR,
             **skor,
         })
 
@@ -329,6 +331,7 @@ def main():
     output = {
         "terakhir_diperbarui": NOW_WIB.strftime("%d %b %Y, %H:%M WIB"),
         "tanggal_hari_ini": TODAY_STR,
+        "tanggal_kemarin": YESTERDAY_STR,
         "total_instansi": len(hasil_semua),
         "total_foto": sum(x["jumlah_foto"] for x in hasil_semua),
         "instansi": hasil_semua,
