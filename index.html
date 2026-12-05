@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SedotfotoKL — Pantauan Foto Resmi Kementerian & Lembaga</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #162033;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #0284c7;
+      --danger: #f43f5e;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .meta-bar {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: right;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: calc(100vh - 68px);
+    }
+    aside {
+      background: var(--panel-2);
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 68px);
+      position: sticky;
+      top: 68px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .kl-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 4px;
+    }
+    .kl-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .kl-btn:hover { background: rgba(56, 189, 248, 0.1); }
+    .kl-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .badge-count {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    main {
+      padding: 18px 22px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--accent-2);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .keyword-filter {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      min-width: 240px;
+      font-size: 0.86rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #090d16;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pill-row {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+    .pill-today { background: var(--emerald); color: #052e16; }
+    .pill-top { background: var(--amber); color: #451a03; }
+    .pill-ln { background: var(--accent); color: #082f49; }
+    .card-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .instansi-tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+    .card-caption {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-link {
+      text-decoration: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+    }
+    .btn-link:hover { border-color: var(--accent); color: var(--accent); }
+    .empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+    /* Lightbox */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      z-index: 50;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      max-width: 960px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .modal-box img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #000;
+      display: block;
+    }
+    .modal-info {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; max-height: 260px; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>📸 SedotfotoKL</h1>
+      <p>Galeri Foto Resmi Kementerian, Lembaga & Otoritas Pemerintah</p>
+    </div>
+    <div class="meta-bar" id="metaBar">Memuat data foto...</div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <input type="text" id="searchKL" class="search-box" placeholder="Cari instansi (K/L)..." />
+      <div class="kl-list" id="klList"></div>
+    </aside>
+
+    <main>
+      <div class="toolbar">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="7hari">7 Hari Terakhir</button>
+          <button class="tab-btn" data-tab="hari_ini">HARI INI</button>
+          <button class="tab-btn" data-tab="terpenting">TERPENTING</button>
+          <button class="tab-btn" data-tab="luar_negeri">LUAR NEGERI</button>
+        </div>
+        <input type="text" id="keywordInput" class="keyword-filter" placeholder="Filter kata kunci foto / tokoh / negara..." />
+      </div>
+
+      <div id="statusLine" style="margin-bottom:12px; font-size:0.84rem; color:var(--muted);"></div>
+      <div class="grid" id="photoGrid"></div>
+    </main>
+  </div>
+
+  <div class="modal" id="lightboxModal">
+    <div class="modal-box">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-info">
+        <div>
+          <div id="modalInstansi" style="font-size:0.78rem; color:var(--accent); font-weight:600;"></div>
+          <div id="modalTitle" style="font-size:0.95rem; font-weight:600; margin-top:2px;"></div>
+        </div>
+        <div class="actions">
+          <a id="modalOpenImg" class="btn-link" href="#" target="_blank" rel="noopener">Buka File Foto</a>
+          <a id="modalOpenSrc" class="btn-link" href="#" target="_blank" rel="noopener">Sumber Resmi</a>
+          <button class="btn-link" id="modalClose" style="cursor:pointer;">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let rawData = null;
+    let selectedKL = "__ALL__";
+    let activeTab = "7hari";
+    let keyword = "";
+    let klSearch = "";
+
+    async function loadData() {
+      try {
+        const res = await fetch(`data_foto.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("data_foto.json belum tersedia");
+        rawData = await res.json();
+        document.getElementById("metaBar").innerHTML =
+          `Pembaruan: <strong>${rawData.terakhir_diperbarui || "-"}</strong><br/>Total: ${rawData.total_foto || 0} foto dari ${rawData.total_instansi || 0} instansi`;
+        renderSidebar();
+        renderPhotos();
+      } catch (err) {
+        document.getElementById("photoGrid").innerHTML =
+          `<div class="empty">Belum ada data foto. Jalankan <strong>Actions -> Run workflow</strong> di GitHub untuk mulai menyedot foto pertama kali.</div>`;
+      }
+    }
+
+    function renderSidebar() {
+      const list = document.getElementById("klList");
+      if (!rawData || !Array.isArray(rawData.instansi)) return;
+
+      const filteredKLs = rawData.instansi.filter(k =>
+        k.nama.toLowerCase().includes(klSearch.toLowerCase())
+      );
+
+      let html = `
+        <button class="kl-btn ${selectedKL === "__ALL__" ? "active" : ""}" onclick="selectKL('__ALL__')">
+          <span>Semua K/L (Gabungan)</span>
+          <span class="badge-count">${rawData.total_foto || 0}</span>
+        </button>
+      `;
+
+      for (const kl of filteredKLs) {
+        const active = selectedKL === kl.nama ? "active" : "";
+        html += `
+          <button class="kl-btn ${active}" onclick="selectKL('${kl.nama.replace(/'/g, "\\'")}')">
+            <span>${kl.nama}</span>
+            <span class="badge-count">${kl.jumlah_foto || 0}</span>
+          </button>
+        `;
+      }
+      list.innerHTML = html;
+    }
+
+    function selectKL(nama) {
+      selectedKL = nama;
+      renderSidebar();
+      renderPhotos();
+    }
+
+    function renderPhotos() {
+      const grid = document.getElementById("photoGrid");
+      const statusLine = document.getElementById("statusLine");
+      if (!rawData || !Array.isArray(rawData.instansi)) return;
+
+      let items = [];
+      for (const kl of rawData.instansi) {
+        if (selectedKL !== "__ALL__" && kl.nama !== selectedKL) continue;
+        for (const f of (kl.foto || [])) {
+          items.push({ ...f, instansi: kl.nama });
+        }
+      }
+
+      if (activeTab === "hari_ini") items = items.filter(x => x.hari_ini);
+      if (activeTab === "terpenting") items = items.filter(x => x.terpenting);
+      if (activeTab === "luar_negeri") items = items.filter(x => x.luar_negeri);
+
+      if (keyword.trim()) {
+        const kw = keyword.trim().toLowerCase();
+        items = items.filter(x =>
+          (x.judul || "").toLowerCase().includes(kw) ||
+          (x.caption || "").toLowerCase().includes(kw) ||
+          (x.instansi || "").toLowerCase().includes(kw)
+        );
+      }
+
+      if (activeTab === "terpenting") {
+        items.sort((a, b) => (b.skor_prioritas - a.skor_prioritas) || (b.timestamp - a.timestamp));
+      } else if (activeTab === "luar_negeri") {
+        items.sort((a, b) => (b.skor_ln - a.skor_ln) || (b.timestamp - a.timestamp));
+      } else {
+        items.sort((a, b) => b.timestamp - a.timestamp);
+      }
+
+      statusLine.textContent = `Menampilkan ${items.length} foto resmi (${selectedKL === "__ALL__" ? "Semua K/L" : selectedKL})`;
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty">Tidak ada foto yang cocok dengan filter atau tab saat ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((item, idx) => `
+        <article class="card" id="card-${idx}">
+          <div class="thumb-wrap" onclick="openModal(${idx})">
+            <img
+              src="${item.url_foto}"
+              alt="${item.judul.replace(/"/g, "&quot;")}"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="document.getElementById('card-${idx}').style.display='none'"
+            />
+            <div class="pill-row">
+              ${item.hari_ini ? '<span class="pill pill-today">HARI INI</span>' : ''}
+              ${item.terpenting ? '<span class="pill pill-top">TERPENTING</span>' : ''}
+              ${item.luar_negeri ? '<span class="pill pill-ln">LUAR NEGERI</span>' : ''}
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="instansi-tag">${item.instansi}</div>
+            <h3 class="card-title">${item.judul}</h3>
+            <p class="card-caption">${item.caption || ""}</p>
+            <div class="card-footer">
+              <span>${item.waktu_wib || item.tanggal}</span>
+              <div class="actions">
+                <a class="btn-link" href="${item.url_foto}" target="_blank" rel="noopener">Foto Asli</a>
+                <a class="btn-link" href="${item.url_sumber}" target="_blank" rel="noopener">Sumber</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      window._renderedPhotos = items;
+    }
+
+    function openModal(idx) {
+      const item = window._renderedPhotos[idx];
+      if (!item) return;
+      document.getElementById("modalImg").src = item.url_foto;
+      document.getElementById("modalInstansi").textContent = `${item.instansi} • ${item.waktu_wib}`;
+      document.getElementById("modalTitle").textContent = item.judul;
+      document.getElementById("modalOpenImg").href = item.url_foto;
+      document.getElementById("modalOpenSrc").href = item.url_sumber;
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    document.getElementById("modalClose").onclick = () =>
+      document.getElementById("lightboxModal").classList.remove("open");
+    document.getElementById("lightboxModal").onclick = (e) => {
+      if (e.target.id === "lightboxModal") e.target.classList.remove("open");
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderPhotos();
+      };
+    });
+
+    document.getElementById("keywordInput").oninput = (e) => {
+      keyword = e.target.value;
+      renderPhotos();
+    };
+    document.getElementById("searchKL").oninput = (e) => {
+      klSearch = e.target.value;
+      renderSidebar();
+    };
+
+    loadData();
+  </script>
+</body>
+</html>
