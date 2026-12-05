@@ -16,6 +16,7 @@
       --accent-2: #0284c7;
       --amber: #f59e0b;
       --emerald: #10b981;
+      --violet: #a78bfa;
     }
     * { box-sizing: border-box; }
     body {
@@ -178,7 +179,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+      background: #1e293b;
       overflow: hidden;
       cursor: zoom-in;
     }
@@ -187,30 +188,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      position: relative;
-      z-index: 2;
-    }
-    .img-fallback {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      text-align: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
-      color: #e2e8f0;
-    }
-    .img-fallback strong {
-      font-size: 0.88rem;
-      color: #ffffff;
-    }
-    .img-fallback span {
-      font-size: 0.75rem;
-      color: #cbd5e1;
     }
     .pill-row {
       position: absolute;
@@ -229,6 +206,7 @@
       letter-spacing: 0.3px;
     }
     .pill-today { background: var(--emerald); color: #052e16; }
+    .pill-yesterday { background: var(--violet); color: #1e1b4b; }
     .pill-top { background: var(--amber); color: #451a03; }
     .pill-ln { background: var(--accent); color: #082f49; }
     .card-body {
@@ -352,6 +330,7 @@
         <div class="tabs">
           <button class="tab-btn active" data-tab="7hari">7 Hari Terakhir</button>
           <button class="tab-btn" data-tab="hari_ini">HARI INI</button>
+          <button class="tab-btn" data-tab="kemarin">KEMARIN</button>
           <button class="tab-btn" data-tab="terpenting">TERPENTING</button>
           <button class="tab-btn" data-tab="luar_negeri">LUAR NEGERI</button>
         </div>
@@ -387,17 +366,33 @@
     let keyword = "";
     let klSearch = "";
 
+    function makeFallbackSvg(label) {
+      const safe = (label || "Foto Resmi").slice(0, 36).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g)"/>
+        <text x="400" y="232" fill="#ffffff" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="middle">${safe}</text>
+        <text x="400" y="274" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Klik Sumber untuk membuka foto resmi</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
     function toProxyUrl(url, host = "images.weserv.nl") {
       if (!url) return "";
       const clean = url.trim().replace(/^https?:\/\//i, "");
       return `https://${host}/?url=${encodeURIComponent(clean)}&w=800&fit=inside&we`;
     }
 
-    function handleImgError(imgEl, origUrl) {
+    function handleImgError(imgEl, origUrl, proxyUrl, label) {
       const step = imgEl.dataset.fallbackStep || "0";
-      if (step === "0" && origUrl) {
+      if (step === "0" && proxyUrl) {
         imgEl.dataset.fallbackStep = "1";
-        imgEl.src = origUrl;
+        imgEl.src = proxyUrl;
         return;
       }
       if (step === "1" && origUrl) {
@@ -405,7 +400,10 @@
         imgEl.src = toProxyUrl(origUrl, "wsrv.nl");
         return;
       }
-      imgEl.style.display = "none";
+      if (imgEl.dataset.fallbackStep !== "done") {
+        imgEl.dataset.fallbackStep = "done";
+        imgEl.src = makeFallbackSvg(label);
+      }
     }
 
     async function loadData() {
@@ -456,6 +454,12 @@
       renderPhotos();
     }
 
+    function isYesterday(item) {
+      if (item.kemarin) return true;
+      if (rawData && rawData.tanggal_kemarin && item.tanggal === rawData.tanggal_kemarin) return true;
+      return false;
+    }
+
     function renderPhotos() {
       const grid = document.getElementById("photoGrid");
       const statusLine = document.getElementById("statusLine");
@@ -470,6 +474,7 @@
       }
 
       if (activeTab === "hari_ini") items = items.filter(x => x.hari_ini);
+      if (activeTab === "kemarin") items = items.filter(x => isYesterday(x));
       if (activeTab === "terpenting") items = items.filter(x => x.terpenting);
       if (activeTab === "luar_negeri") items = items.filter(x => x.luar_negeri);
 
@@ -498,25 +503,26 @@
       }
 
       grid.innerHTML = items.map((item, idx) => {
-        const primaryImg = item.url_foto_proxy || toProxyUrl(item.url_foto);
-        const safeOrig = (item.url_foto || "").replace(/"/g, "&quot;");
+        const directImg = item.url_foto || item.url_foto_proxy || makeFallbackSvg(item.instansi);
+        const proxyImg = item.url_foto_proxy || toProxyUrl(item.url_foto);
+        const safeOrig = (item.url_foto || "").replace(/'/g, "\\'");
+        const safeProxy = (proxyImg || "").replace(/'/g, "\\'");
+        const safeLabel = (item.instansi || "Foto Resmi").replace(/'/g, "\\'");
+        const yesterdayBadge = isYesterday(item) ? '<span class="pill pill-yesterday">KEMARIN</span>' : '';
         return `
         <article class="card" id="card-${idx}">
           <div class="thumb-wrap" onclick="openModal(${idx})">
             <img
-              src="${primaryImg}"
+              src="${directImg}"
               alt="${item.judul.replace(/"/g, "&quot;")}"
               loading="lazy"
               referrerpolicy="no-referrer"
               data-fallback-step="0"
-              onerror="handleImgError(this, '${safeOrig}')"
+              onerror="handleImgError(this, '${safeOrig}', '${safeProxy}', '${safeLabel}')"
             />
-            <div class="img-fallback">
-              <strong>${item.instansi}</strong>
-              <span>Foto resmi tersedia di sumber/file asli</span>
-            </div>
             <div class="pill-row">
               ${item.hari_ini ? '<span class="pill pill-today">HARI INI</span>' : ''}
+              ${yesterdayBadge}
               ${item.terpenting ? '<span class="pill pill-top">TERPENTING</span>' : ''}
               ${item.luar_negeri ? '<span class="pill pill-ln">LUAR NEGERI</span>' : ''}
             </div>
@@ -543,7 +549,7 @@
     function openModal(idx) {
       const item = window._renderedPhotos[idx];
       if (!item) return;
-      document.getElementById("modalImg").src = item.url_foto_proxy || toProxyUrl(item.url_foto);
+      document.getElementById("modalImg").src = item.url_foto || item.url_foto_proxy || makeFallbackSvg(item.instansi);
       document.getElementById("modalInstansi").textContent = `${item.instansi} • ${item.waktu_wib}`;
       document.getElementById("modalTitle").textContent = item.judul;
       document.getElementById("modalOpenImg").href = item.url_foto;
