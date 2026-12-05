@@ -1,0 +1,64 @@
+{
+  "terakhir_diperbarui": "05 Dec 2026, 16:18 WIB",
+  "tanggal_hari_ini": "2026-12-05",
+  "total_instansi": 8,
+  "total_foto": 0,
+  "instansi": [
+    {
+      "nama": "Sekretariat Kabinet",
+      "kategori": "Lembaga & Otoritas",
+      "domain": "setkab.go.id",
+      "jumlah_foto": 0,
+      "foto": []
+    },
+    {
+      "nama": "Kementerian Luar Negeri",
+      "kategori": "Kementerian",
+      "domain": "kemlu.go.id",
+      "jumlah_foto": 0,
+      "foto": []
+    },
+    {
+      "nama": "Kementerian Keuangan",
+      "kategori": "Kementerian",
+      "domain": "kemenkeu.go.id",
+      "jumlah_foto": 0,
+      "foto": []
+    },
+    {
+      "nama": "Kementerian Pertahanan",
+      "kategori": "Kementerian",
+      "domain": "kemhan.go.id",
+      "jumlah_foto": 0,
+      "foto": []
+    },
+    {
+      "nama": "Kementerian Perhubungan",
+      "kategori": "Kementerian",
+      "domain": "dephub.go.id",
+      "jumlah_foto": 0,
+      "foto": []
+    },
+    {
+      "nama": "Kepolisian Negara RI (Polri)",
+      "kategori": "Lembaga & Otoritas",
+      "domain": "polri.go.id",
+      "jumlah_foto": 0,
+      "foto": []
+    },
+    {
+      "nama": "TNI",
+      "kategori": "Lembaga & Otoritas",
+      "domain": "tni.mil.id",
+      "jumlah_foto": 0,
+      "foto": []
+    },
+    {
+      "nama": "Pemprov DKI Jakarta",
+      "kategori": "Pemerintah Daerah",
+      "domain": "jakarta.go.id",
+      "jumlah_foto": 0,
+      "foto": []
+    }
+  ]
+}
