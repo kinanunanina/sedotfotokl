@@ -1,58 +1,548 @@
 [
   {
-    "nama": "Sekretariat Kabinet",
-    "kategori": "Lembaga & Otoritas",
-    "domain": "setkab.go.id",
-    "rss": "https://setkab.go.id/feed/",
-    "kata_kunci": "Sekretariat Kabinet Setkab Presiden"
-  },
-  {
-    "nama": "Kementerian Luar Negeri",
-    "kategori": "Kementerian",
-    "domain": "kemlu.go.id",
-    "rss": "",
-    "kata_kunci": "Kementerian Luar Negeri Kemlu"
-  },
-  {
+    "id": "kemenkeu",
     "nama": "Kementerian Keuangan",
-    "kategori": "Kementerian",
-    "domain": "kemenkeu.go.id",
-    "rss": "",
-    "kata_kunci": "Kementerian Keuangan Kemenkeu"
+    "kategori": "Ekonomi & Keuangan",
+    "web": "https://www.kemenkeu.go.id/"
   },
   {
+    "id": "bi",
+    "nama": "Bank Indonesia",
+    "kategori": "Ekonomi & Keuangan",
+    "web": "https://www.bi.go.id/"
+  },
+  {
+    "id": "ojk",
+    "nama": "Otoritas Jasa Keuangan",
+    "kategori": "Ekonomi & Keuangan",
+    "web": "https://www.ojk.go.id/"
+  },
+  {
+    "id": "esdm",
+    "nama": "Kementerian ESDM",
+    "kategori": "Energi & SDA",
+    "web": "https://www.esdm.go.id/"
+  },
+  {
+    "id": "kemlu",
+    "nama": "Kementerian Luar Negeri",
+    "kategori": "Politik & Luar Negeri",
+    "web": "https://kemlu.go.id/"
+  },
+  {
+    "id": "kemendag",
+    "nama": "Kementerian Perdagangan",
+    "kategori": "Industri & Perdagangan",
+    "web": "https://www.kemendag.go.id/"
+  },
+  {
+    "id": "kemenperin",
+    "nama": "Kementerian Perindustrian",
+    "kategori": "Industri & Perdagangan",
+    "web": "https://kemenperin.go.id/"
+  },
+  {
+    "id": "komdigi",
+    "nama": "Kementerian Komunikasi dan Digital",
+    "kategori": "Teknologi & Informasi",
+    "web": "https://www.komdigi.go.id/"
+  },
+  {
+    "id": "bps",
+    "nama": "Badan Pusat Statistik",
+    "kategori": "Statistik & Ekonomi",
+    "web": "https://www.bps.go.id/"
+  },
+  {
+    "id": "bmkg",
+    "nama": "BMKG",
+    "kategori": "Kebencanaan & Cuaca",
+    "web": "https://www.bmkg.go.id/"
+  },
+  {
+    "id": "polri",
+    "nama": "Kepolisian Negara Republik Indonesia (Polri)",
+    "kategori": "Pertahanan & Keamanan",
+    "web": "https://humas.polri.go.id/"
+  },
+  {
+    "id": "setpres",
+    "nama": "Sekretariat Presiden",
+    "kategori": "Pemerintahan",
+    "web": "https://www.setneg.go.id/"
+  },
+  {
+    "id": "kemenko-polkam",
+    "nama": "Kemenko Politik dan Keamanan",
+    "kategori": "Politik & Keamanan",
+    "web": "https://polkam.go.id/"
+  },
+  {
+    "id": "kemenko-kumham-imipas",
+    "nama": "Kemenko Hukum, HAM, Imigrasi, dan Pemasyarakatan",
+    "kategori": "Hukum & HAM",
+    "web": "https://kemenkoyankumham.go.id/"
+  },
+  {
+    "id": "ekon",
+    "nama": "Kemenko Perekonomian",
+    "kategori": "Ekonomi & Keuangan",
+    "web": "https://www.ekon.go.id/publikasi"
+  },
+  {
+    "id": "kemenko-pmk",
+    "nama": "Kemenko Pembangunan Manusia dan Kebudayaan",
+    "kategori": "Sosial & Budaya",
+    "web": "https://www.kemenkopmk.go.id/"
+  },
+  {
+    "id": "kemenko-infra",
+    "nama": "Kemenko Infrastruktur dan Pembangunan Kewilayahan",
+    "kategori": "Infrastruktur & Wilayah",
+    "web": "https://kemenkoinfra.go.id/"
+  },
+  {
+    "id": "kemenko-pangan",
+    "nama": "Kemenko Pangan",
+    "kategori": "Pangan & Pertanian",
+    "web": "https://kemenkopangan.go.id/"
+  },
+  {
+    "id": "kemenko-pemberdayaan",
+    "nama": "Kemenko Pemberdayaan Masyarakat",
+    "kategori": "Sosial & Pemberdayaan",
+    "web": "https://kemenkopm.go.id/"
+  },
+  {
+    "id": "kemensetneg",
+    "nama": "Kementerian Sekretariat Negara",
+    "kategori": "Pemerintahan",
+    "web": "https://www.setneg.go.id/"
+  },
+  {
+    "id": "kemendagri",
+    "nama": "Kementerian Dalam Negeri",
+    "kategori": "Pemerintahan",
+    "web": "https://www.kemendagri.go.id/"
+  },
+  {
+    "id": "kemhan",
     "nama": "Kementerian Pertahanan",
-    "kategori": "Kementerian",
-    "domain": "kemhan.go.id",
-    "rss": "",
-    "kata_kunci": "Kementerian Pertahanan Kemhan"
+    "kategori": "Pertahanan & Keamanan",
+    "web": "https://www.kemhan.go.id/"
   },
   {
+    "id": "kemenag",
+    "nama": "Kementerian Agama",
+    "kategori": "Sosial & Keagamaan",
+    "web": "https://kemenag.go.id/"
+  },
+  {
+    "id": "kemenkum",
+    "nama": "Kementerian Hukum",
+    "kategori": "Hukum & Perizinan",
+    "web": "https://www.kemenkum.go.id/"
+  },
+  {
+    "id": "kemenham",
+    "nama": "Kementerian Hak Asasi Manusia",
+    "kategori": "Hukum & HAM",
+    "web": "https://www.kemenham.go.id/"
+  },
+  {
+    "id": "kemenimipas",
+    "nama": "Kementerian Imigrasi dan Pemasyarakatan",
+    "kategori": "Hukum & Keimigrasian",
+    "web": "https://www.kemenimipas.go.id/"
+  },
+  {
+    "id": "kemendikdasmen",
+    "nama": "Kementerian Pendidikan Dasar dan Menengah",
+    "kategori": "Pendidikan",
+    "web": "https://kemendikdasmen.go.id/"
+  },
+  {
+    "id": "kemdiktisaintek",
+    "nama": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+    "kategori": "Pendidikan & Riset",
+    "web": "https://kemdiktisaintek.go.id/"
+  },
+  {
+    "id": "kemenbud",
+    "nama": "Kementerian Kebudayaan",
+    "kategori": "Sosial & Budaya",
+    "web": "https://www.kemenbud.go.id/"
+  },
+  {
+    "id": "kemenkes",
+    "nama": "Kementerian Kesehatan",
+    "kategori": "Kesehatan",
+    "web": "https://www.kemkes.go.id/"
+  },
+  {
+    "id": "kemnaker",
+    "nama": "Kementerian Ketenagakerjaan",
+    "kategori": "Ketenagakerjaan",
+    "web": "https://kemnaker.go.id/"
+  },
+  {
+    "id": "kemenp2mi",
+    "nama": "Kementerian Pelindungan Pekerja Migran Indonesia",
+    "kategori": "Ketenagakerjaan",
+    "web": "https://kp2mi.go.id/"
+  },
+  {
+    "id": "kemenhub",
     "nama": "Kementerian Perhubungan",
-    "kategori": "Kementerian",
-    "domain": "dephub.go.id",
-    "rss": "",
-    "kata_kunci": "Kementerian Perhubungan Kemenhub"
+    "kategori": "Transportasi & Infrastruktur",
+    "web": "https://dephub.go.id/"
   },
   {
-    "nama": "Kepolisian Negara RI (Polri)",
-    "kategori": "Lembaga & Otoritas",
-    "domain": "polri.go.id",
-    "rss": "",
-    "kata_kunci": "Polri Mabes Polri"
+    "id": "kementan",
+    "nama": "Kementerian Pertanian",
+    "kategori": "Pangan & Pertanian",
+    "web": "https://pertanian.go.id/"
   },
   {
-    "nama": "TNI",
-    "kategori": "Lembaga & Otoritas",
-    "domain": "tni.mil.id",
-    "rss": "",
-    "kata_kunci": "Tentara Nasional Indonesia TNI"
+    "id": "kemenhut",
+    "nama": "Kementerian Kehutanan",
+    "kategori": "Lingkungan & Kehutanan",
+    "web": "https://www.menhut.go.id/"
   },
   {
+    "id": "kemenlh",
+    "nama": "Kementerian Lingkungan Hidup / BPLH",
+    "kategori": "Lingkungan & Kehutanan",
+    "web": "https://www.menlhk.go.id/"
+  },
+  {
+    "id": "kkp",
+    "nama": "Kementerian Kelautan dan Perikanan",
+    "kategori": "Kelautan & Perikanan",
+    "web": "https://kkp.go.id/"
+  },
+  {
+    "id": "atr-bpn",
+    "nama": "Kementerian ATR / BPN",
+    "kategori": "Pertanahan & Tata Ruang",
+    "web": "https://www.atrbpn.go.id/"
+  },
+  {
+    "id": "bappenas",
+    "nama": "Kementerian PPN / Bappenas",
+    "kategori": "Perencanaan Pembangunan",
+    "web": "https://www.bappenas.go.id/"
+  },
+  {
+    "id": "kemenpanrb",
+    "nama": "Kementerian PANRB",
+    "kategori": "Aparatur & Reformasi Birokrasi",
+    "web": "https://www.menpan.go.id/"
+  },
+  {
+    "id": "kemenkop",
+    "nama": "Kementerian Koperasi",
+    "kategori": "UMKM & Koperasi",
+    "web": "https://www.kemenkop.go.id/"
+  },
+  {
+    "id": "kemenumkm",
+    "nama": "Kementerian Usaha Mikro, Kecil, dan Menengah",
+    "kategori": "UMKM & Koperasi",
+    "web": "https://www.umkm.go.id/"
+  },
+  {
+    "id": "kemenparekraf",
+    "nama": "Kementerian Pariwisata",
+    "kategori": "Pariwisata & Ekonomi Kreatif",
+    "web": "https://www.kemenpar.go.id/"
+  },
+  {
+    "id": "kemekraf",
+    "nama": "Kementerian Ekonomi Kreatif",
+    "kategori": "Pariwisata & Ekonomi Kreatif",
+    "web": "https://ekraf.go.id/"
+  },
+  {
+    "id": "kemendukbangga",
+    "nama": "Kementerian Kependudukan dan Pembangunan Keluarga / BKKBN",
+    "kategori": "Sosial & Kependudukan",
+    "web": "https://kemendukbangga.go.id/"
+  },
+  {
+    "id": "kemsos",
+    "nama": "Kementerian Sosial",
+    "kategori": "Sosial & Kesejahteraan",
+    "web": "https://kemensos.go.id/"
+  },
+  {
+    "id": "kemenpppa",
+    "nama": "Kementerian Pemberdayaan Perempuan dan Perlindungan Anak",
+    "kategori": "Sosial & Perlindungan",
+    "web": "https://www.kemenpppa.go.id/"
+  },
+  {
+    "id": "kemenpora",
+    "nama": "Kementerian Pemuda dan Olahraga",
+    "kategori": "Pemuda & Olahraga",
+    "web": "https://www.kemenpora.go.id/"
+  },
+  {
+    "id": "kemenpu",
+    "nama": "Kementerian Pekerjaan Umum",
+    "kategori": "Infrastruktur & Pekerjaan Umum",
+    "web": "https://pu.go.id/"
+  },
+  {
+    "id": "kemenpkp",
+    "nama": "Kementerian Perumahan dan Kawasan Permukiman",
+    "kategori": "Infrastruktur & Permukiman",
+    "web": "https://pkp.go.id/"
+  },
+  {
+    "id": "kemendes",
+    "nama": "Kementerian Desa dan Pembangunan Daerah Tertinggal",
+    "kategori": "Pembangunan Desa & Wilayah",
+    "web": "https://kemendesa.go.id/"
+  },
+  {
+    "id": "kementrans",
+    "nama": "Kementerian Transmigrasi",
+    "kategori": "Pembangunan Desa & Wilayah",
+    "web": "https://transmigrasi.go.id/"
+  },
+  {
+    "id": "kemeninvest",
+    "nama": "Kementerian Investasi dan Hilirisasi / BKPM",
+    "kategori": "Investasi & Ekonomi",
+    "web": "https://www.bkpm.go.id/"
+  },
+  {
+    "id": "bnpb",
+    "nama": "BNPB",
+    "kategori": "Kebencanaan & Cuaca",
+    "web": "https://bnpb.go.id/berita"
+  },
+  {
+    "id": "bpom",
+    "nama": "BPOM",
+    "kategori": "Kesehatan & Pengawasan",
+    "web": "https://www.pom.go.id/siaran-pers"
+  },
+  {
+    "id": "bgn",
+    "nama": "Badan Gizi Nasional",
+    "kategori": "Pangan & Gizi",
+    "web": "https://www.bgn.go.id/"
+  },
+  {
+    "id": "kpk",
+    "nama": "Komisi Pemberantasan Korupsi (KPK)",
+    "kategori": "Hukum & Pengawasan",
+    "web": "https://www.kpk.go.id/id/berita/siaran-pers"
+  },
+  {
+    "id": "kejagung",
+    "nama": "Kejaksaan Agung",
+    "kategori": "Hukum & Peradilan",
+    "web": "https://www.kejaksaan.go.id/berita"
+  },
+  {
+    "id": "tni",
+    "nama": "Tentara Nasional Indonesia (TNI)",
+    "kategori": "Pertahanan & Keamanan",
+    "web": "https://tni.mil.id/"
+  },
+  {
+    "id": "kpu",
+    "nama": "Komisi Pemilihan Umum (KPU)",
+    "kategori": "Politik & Pemilu",
+    "web": "https://www.kpu.go.id/"
+  },
+  {
+    "id": "bawaslu",
+    "nama": "Badan Pengawas Pemilihan Umum (Bawaslu)",
+    "kategori": "Politik & Pemilu",
+    "web": "https://www.bawaslu.go.id/"
+  },
+  {
+    "id": "danantara",
+    "nama": "BPI Danantara",
+    "kategori": "Investasi & BUMN",
+    "web": "https://www.danantara.id/"
+  },
+  {
+    "id": "bakom",
+    "nama": "Badan Komunikasi Pemerintah (Bakom)",
+    "kategori": "Pemerintahan",
+    "web": "https://www.setneg.go.id/"
+  },
+  {
+    "id": "kemenhub-hubud",
+    "nama": "Kemenhub - Ditjen Perhubungan Udara",
+    "kategori": "Transportasi & Infrastruktur",
+    "web": "https://hubud.kemenhub.go.id/berita"
+  },
+  {
+    "id": "pemprov-dki",
     "nama": "Pemprov DKI Jakarta",
     "kategori": "Pemerintah Daerah",
-    "domain": "jakarta.go.id",
-    "rss": "",
-    "kata_kunci": "Pemprov DKI Jakarta"
+    "web": "https://www.jakarta.go.id/"
+  },
+  {
+    "id": "pt-kai",
+    "nama": "PT Kereta Api Indonesia (KAI)",
+    "kategori": "BUMN & Transportasi",
+    "web": "https://www.kai.id/"
+  },
+  {
+    "id": "danantara",
+    "nama": "Danantara Indonesia",
+    "kategori": "BUMN & Investasi Negara",
+    "web": "https://www.danantara.id/"
+  },
+  {
+    "id": "pertamina",
+    "nama": "PT Pertamina (Persero)",
+    "kategori": "BUMN Energi & Tambang",
+    "web": "https://www.pertamina.com/"
+  },
+  {
+    "id": "pln",
+    "nama": "PT PLN (Persero)",
+    "kategori": "BUMN Energi & Tambang",
+    "web": "https://web.pln.co.id/"
+  },
+  {
+    "id": "telkom",
+    "nama": "PT Telkom Indonesia (Persero) Tbk",
+    "kategori": "BUMN Telekomunikasi & Digital",
+    "web": "https://www.telkom.co.id/"
+  },
+  {
+    "id": "bank-mandiri",
+    "nama": "PT Bank Mandiri (Persero) Tbk",
+    "kategori": "BUMN Perbankan & Keuangan",
+    "web": "https://www.bankmandiri.co.id/"
+  },
+  {
+    "id": "bri",
+    "nama": "PT Bank Rakyat Indonesia (BRI)",
+    "kategori": "BUMN Perbankan & Keuangan",
+    "web": "https://bri.co.id/"
+  },
+  {
+    "id": "bni",
+    "nama": "PT Bank Negara Indonesia (BNI)",
+    "kategori": "BUMN Perbankan & Keuangan",
+    "web": "https://www.bni.co.id/"
+  },
+  {
+    "id": "btn",
+    "nama": "PT Bank Tabungan Negara (BTN)",
+    "kategori": "BUMN Perbankan & Keuangan",
+    "web": "https://www.btn.co.id/"
+  },
+  {
+    "id": "garuda-indonesia",
+    "nama": "PT Garuda Indonesia (Persero) Tbk",
+    "kategori": "BUMN Transportasi & Logistik",
+    "web": "https://www.garuda-indonesia.com/"
+  },
+  {
+    "id": "injourney",
+    "nama": "InJourney (Aviasi Pariwisata Indonesia)",
+    "kategori": "BUMN Transportasi & Pariwisata",
+    "web": "https://injourney.id/"
+  },
+  {
+    "id": "injourney-airports",
+    "nama": "InJourney Airports (Angkasa Pura Indonesia)",
+    "kategori": "BUMN Transportasi & Logistik",
+    "web": "https://injourneyairports.id/"
+  },
+  {
+    "id": "pelindo",
+    "nama": "PT Pelabuhan Indonesia (Pelindo)",
+    "kategori": "BUMN Transportasi & Logistik",
+    "web": "https://pelindo.co.id/"
+  },
+  {
+    "id": "jasamarga",
+    "nama": "PT Jasa Marga (Persero) Tbk",
+    "kategori": "BUMN Infrastruktur & Karya",
+    "web": "https://www.jasamarga.com/"
+  },
+  {
+    "id": "hutamakarya",
+    "nama": "PT Hutama Karya (Persero)",
+    "kategori": "BUMN Infrastruktur & Karya",
+    "web": "https://www.hutamakarya.com/"
+  },
+  {
+    "id": "wika",
+    "nama": "PT Wijaya Karya (WIKA)",
+    "kategori": "BUMN Infrastruktur & Karya",
+    "web": "https://www.wika.co.id/"
+  },
+  {
+    "id": "waskita",
+    "nama": "PT Waskita Karya (Persero) Tbk",
+    "kategori": "BUMN Infrastruktur & Karya",
+    "web": "https://www.waskita.co.id/"
+  },
+  {
+    "id": "mind-id",
+    "nama": "MIND ID (Mining Industry Indonesia)",
+    "kategori": "BUMN Energi & Tambang",
+    "web": "https://mind.id/"
+  },
+  {
+    "id": "antam",
+    "nama": "PT Aneka Tambang Tbk (Antam)",
+    "kategori": "BUMN Energi & Tambang",
+    "web": "https://www.antam.com/"
+  },
+  {
+    "id": "ptba",
+    "nama": "PT Bukit Asam Tbk (PTBA)",
+    "kategori": "BUMN Energi & Tambang",
+    "web": "https://www.ptba.co.id/"
+  },
+  {
+    "id": "freeport-indonesia",
+    "nama": "PT Freeport Indonesia",
+    "kategori": "BUMN Energi & Tambang",
+    "web": "https://ptfi.co.id/"
+  },
+  {
+    "id": "bulog",
+    "nama": "Perum Bulog",
+    "kategori": "BUMN Pangan & Pupuk",
+    "web": "https://www.bulog.co.id/"
+  },
+  {
+    "id": "pupuk-indonesia",
+    "nama": "PT Pupuk Indonesia (Persero)",
+    "kategori": "BUMN Pangan & Pupuk",
+    "web": "https://www.pupuk-indonesia.com/"
+  },
+  {
+    "id": "biofarma",
+    "nama": "PT Bio Farma (Persero)",
+    "kategori": "BUMN Kesehatan & Industri",
+    "web": "https://www.biofarma.co.id/"
+  },
+  {
+    "id": "pos-indonesia",
+    "nama": "PT Pos Indonesia (Persero)",
+    "kategori": "BUMN Transportasi & Logistik",
+    "web": "https://www.posindonesia.co.id/"
+  },
+  {
+    "id": "krakatau-steel",
+    "nama": "PT Krakatau Steel (Persero) Tbk",
+    "kategori": "BUMN Industri & Manufaktur",
+    "web": "https://www.krakatausteel.com/"
   }
 ]
